@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.original-screens/
+.DS_Store

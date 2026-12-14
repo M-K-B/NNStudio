@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem('nns-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme
+      } catch {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore RightBudget, Hutano, Lift Log and Cal Note from Nebs Nova Studio, an independent mobile app studio in London." />
+    <link rel="icon" href="/dogs.png" />
+    <title>Nebs Nova Studio | Independent mobile studio in London</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

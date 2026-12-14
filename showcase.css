@@ -1,0 +1,128 @@
+.RightBudget { --accent: #11553f; --highlight: #a4f6be }
+.Hutano { --accent: #3741df; --highlight: #c0c4ff }
+.LiftLog { --accent: #9e3615; --highlight: #ffb483 }
+.CalNote { --accent: #275c26; --highlight: #c4ee90 }
+.card, .demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.card:nth-child(even) .previews { grid-area: 1 / 1 }
+.pitch h3 { font-size: clamp(42px, 5vw, 80px); letter-spacing: -.07em; margin: 12px 0 }
+.pitch p { font-size: clamp(18px, 1.65vw, 24px); letter-spacing: -.035em; line-height: 1.45; max-width: 30ch; color: inherit }
+.app-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 24%;
+  background: linear-gradient(145deg, color-mix(in srgb,var(--accent),white 20%),var(--accent) 70%);
+  color: white;
+  box-shadow: inset 0 1px 1px #fff7, 0 8px 18px #16171516;
+  margin-bottom: 30px;
+}
+.app-icon svg { width: 54%; height: 54% }
+.links, .links a, .support-links, .reset { display: flex; align-items: center }
+.links { gap: 24px; margin-top: 30px; flex-wrap: wrap }
+.links a { font-size: 14px; font-weight: 700; gap: 8px }
+.links a:last-child:hover, .reset:hover, .support-links a:hover { text-decoration: underline; text-underline-offset: 5px }
+.links .pill { background: var(--accent); color: white }
+.app-page h1 span, .support h1 span, .demo h2 span { color: light-dark(var(--accent),var(--highlight)) }
+.demo { padding: 5%; background: var(--tint); border-radius: 28px; margin-bottom: 32px; scroll-margin-top: 24px }
+.demo h2 { margin: 18px 0; font-size: clamp(36px,4vw,58px) }
+.demo p { color: inherit; max-width: 38ch }
+.reset { margin-top: 24px; font-weight: 700; gap: 8px; padding: 8px 0 }
+.instrument {
+  background: var(--paper);
+  border-radius: 22px;
+  padding: clamp(16px, 2vw, 30px);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 12px 30px #0001;
+  min-width: 0;
+}
+.instrument small { display: block; color: var(--muted); line-height: 1.5; margin-top: 16px }
+.instrument .features { align-items: center; margin: 12px 0 }
+.readout { background: var(--accent); color: white; padding: 22px; border-radius: 14px; line-height: 1.5; margin-bottom: 14px }
+.readout strong { display: block; font-size: clamp(22px, 2.4vw, 36px); letter-spacing: -.045em }
+.slider { display: block; margin-top: 16px }
+.slider span { display: flex; justify-content: space-between }
+.slider input { display: block; margin: 0; width: 100%; height: 32px; cursor: pointer; accent-color: light-dark(var(--accent),var(--highlight)) }
+.week { display: flex; gap: 4px }
+.week button { display: flex; flex: 1; flex-direction: column; gap: 8px; align-items: center; justify-content: end; padding: 12px 0; font-size: 12px; border-radius: 10px }
+.week button[aria-pressed=true] { background: var(--tint) }
+.week span { background: light-dark(var(--accent),var(--highlight)); width: 55%; border-radius: 6px; opacity: .4 }
+.week button:is(:hover,[aria-pressed=true]) span { opacity: 1 }
+.barbell { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 92px; position: relative; isolation: isolate }
+.barbell::before { content: ''; position: absolute; z-index: -1; width: 96%; height: 6px; background: #999; border-radius: 4px }
+.barbell b { background: var(--ink); color: var(--paper); padding: 7px; border-radius: 6px; text-align: center; width: 34% }
+.barbell i { background: light-dark(var(--accent),var(--highlight)); width: 4%; border-radius: 4px }
+.portion { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line) }
+.portion span { margin-right: auto }
+.portion b { width: 50px; text-align: center; flex: none }
+.portion button { background: var(--tint) }
+.portion button:disabled { opacity: .45; cursor: default }
+.support { max-width: 880px; padding-block: 40px 80px }
+.support .app-icon { margin-top: 50px }
+.support h1 { font-size: clamp(40px,6vw,80px); margin-bottom: 40px }
+.support details { border-top: 1px solid var(--line); padding: 22px 0 }
+.support summary { cursor: pointer; font-size: 18px; font-weight: 750 }
+.support p { margin-top: 14px }
+.support aside { background: var(--tint); border-radius: 24px; padding: 6%; margin-top: 22px }
+.support aside p { color: inherit }
+.support .pill { margin-top: 22px; width: fit-content }
+.support-links { margin-top: 56px; gap: 12px 24px; flex-wrap: wrap; font-weight: 700 }
+.support-links a { font-size: 14px; font-weight: 500 }
+.support-links + footer { margin-top: 32px }
+.budget-site {
+  --ink: light-dark(#113c30,#f1fff5);
+  --paper: light-dark(#f8faf5,#101f1b);
+  --muted: light-dark(#405c51,#b9cfc4);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.budget-site main { flex: 1 }
+.budget-brand, .budget-site footer a { display: flex; align-items: center; gap: 10px }
+.budget-brand { font-size: clamp(19px,2.3vw,30px); letter-spacing: -.055em; font-weight: 800 }
+.budget-brand img { width: clamp(34px,4vw,46px) }
+.budget-site .gallery { background: radial-gradient(ellipse at 50% 40%,light-dark(#f1ffcd,#3e7455),var(--tint) 75%) }
+.budget-site .app-page h1 { font-size: min(7vw,94px) }
+.budget-site .app-page h3 { font-size: clamp(22px,2.2vw,32px) }
+.budget-site .features button[aria-pressed=true], .budget-site .links .pill { background: #d3ff94; color: #10372b; border-color: transparent }
+.budget-site .support section { margin-block: 32px }
+.budget-site footer { margin: 0 auto; border-color: var(--line); gap: 18px; flex-wrap: wrap; padding-block: 26px }
+.budget-site footer a:first-child { margin-right: auto; font-weight: 750 }
+.budget-site footer img { width: 50px }
+.budget-site footer a:hover { text-decoration: underline }
+@media (max-width: 760px) {
+  .budget-site .app-page h1 { font-size: min(14vw,70px) }
+  .budget-site .app-page { padding-top: 0 }
+  .budget-site footer a:first-child { width: 100% }
+  .budget-site footer { font-size: 13px; gap: 12px }
+}
+@media (max-width: 1020px) {
+  .links { gap: 14px }
+  .links .pill { padding: 12px 15px }
+  .portion { font-size: 13px; gap: 2px }
+  .portion button { width: 36px; height: 36px }
+}
+@media (max-width: 760px) {
+  .card, .demo { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 7% 5% }
+  .card:nth-child(even) .previews { grid-area: auto }
+  .pitch h3 { font-size: 36px; margin: 8px 0 }
+  .pitch p { font-size: 17px }
+  .pitch .app-icon { float: right; width: 44px; height: 44px; margin: 0 }
+  .links { margin-top: 18px }
+  .app-page .links { order: 3 }
+  .app-page .gallery { min-width: 0 }
+  .demo .reset { margin-top: 12px }
+  .instrument { font-size: 14px }
+  .readout { padding: 16px }
+  .support-links { font-size: 14px; gap: 12px }
+  .support-links a { font-size: 13px }
+}
