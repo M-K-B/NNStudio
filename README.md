@@ -5,17 +5,17 @@ Run `npm ci` once, then use two terminals:
 - `npm run dev -- --host 127.0.0.1` for the studio at http://127.0.0.1:5173/NNStudio/
 - `npm run dev:rightbudget` for RightBudget at http://127.0.0.1:5174/
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-After approving the preview and pushing to GitHub, connect `M-K-B/NNStudio`
-to **one** Cloudflare Pages project. Use branch `main`, build command
-`npm run build:cloudflare`, output `dist`, and `NODE_VERSION=24`.
-Leave the root directory at the repository root. Pages' default SPA fallback
-serves the React entry point on direct visits to `/support`, `/demo`, `/privacy`
-and `/terms`; do not add a top-level `404.html`.
+The `nnstudio` Worker uses `M-K-B/NNStudio`, branch `main`, root `/`,
+build command `npm run build:cloudflare`, and deploy command `npx wrangler deploy`.
+Wrangler serves `dist` as static assets and returns the React entry point
+for browser navigations to `/support`, `/demo`, `/privacy` and `/terms`.
+To validate locally without publishing, run `npm run build:cloudflare`
+followed by `npx wrangler deploy --dry-run`.
 
-Under Pages > Custom domains, add `rightbudget.nebsnovastudio.com` and
-`nebsnovastudio.com` to that project. Check for conflicting records before
+Under the Worker's Domains tab, add `rightbudget.nebsnovastudio.com` and
+`nebsnovastudio.com` as custom domains. Check for conflicting records before
 confirming Cloudflare's DNS changes. Do not add a wildcard or change email
 records. The React site selects RightBudget only on the exact app hostname.
 The apex links to that subdomain; other apps stay on the studio site.
