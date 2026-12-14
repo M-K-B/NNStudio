@@ -20,9 +20,20 @@ confirming Cloudflare's DNS changes. Do not add a wildcard or change email
 records. The React site selects RightBudget only on the exact app hostname.
 The apex links to that subdomain; other apps stay on the studio site.
 
-Before launch, review the website-only privacy and terms copy. It does not
-document the iOS app's data handling. Verify the live HTTPS home and support
-links once both domains are active.
+The Worker supplies page metadata, `/robots.txt` and `/sitemap.xml` for each
+hostname. Run `npx wrangler dev --local` after the Cloudflare build and use
+`curl -H 'Host: rightbudget.nebsnovastudio.com' http://localhost:8787/privacy`
+to inspect the response without changing DNS.
 
-`npm run build` still supports GitHub Pages at `/NNStudio/`. The GitHub
-Pages workflow is separate from Cloudflare's Git integration.
+## Launch checks
+
+- Compare `/privacy` with the shipping iOS build whenever app storage, exports,
+  permissions, analytics or third-party services change. The terms cover only
+  the website and calculator.
+- Keep Proton Mail's MX records. Verify that `contact@nebsnovastudio.com` is
+  an active address or alias in Proton before listing it for app support.
+- In Cloudflare Web Analytics, add both proxied hostnames with automatic setup.
+  Do not also inject a second tracking script.
+- In Google Search Console, verify the `nebsnovastudio.com` domain property
+  with Google's DNS TXT record, then submit `https://nebsnovastudio.com/sitemap.xml`
+  and `https://rightbudget.nebsnovastudio.com/sitemap.xml`.

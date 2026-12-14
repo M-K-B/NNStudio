@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, ArrowUp, ArrowLeft, ArrowRight, X, Menu, Globe
 import '@fontsource-variable/manrope'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import Demo from './Demos'
+import { studioHost, budgetHost, budgetPages } from './site.js'
 import './style.css'
 import './showcase.css'
 
@@ -62,8 +63,6 @@ const projects = [
 ]
 const image = (project, i) => `${import.meta.env.BASE_URL}${project.screens[i][0]}.webp`
 const email = 'contact@nebsnovastudio.com'
-const studioHost = 'nebsnovastudio.com'
-const budgetHost = `rightbudget.${studioHost}`
 const isBudget = location.hostname === budgetHost || import.meta.env.MODE === 'rightbudget'
 const budgetPath = location.pathname.replace(/\/+$/, '') || '/'
 const appLink = project => {
@@ -350,15 +349,21 @@ function App() {
 
 const notices = {
   '/privacy': {
-    title: 'Website privacy',
+    title: 'Privacy policy',
+    intro: 'Last updated 14 December 2026. This policy explains how Nebs Nova Studio handles information in RightBudget for iOS, on this website and when you contact us.',
     sections: [
-      ['Calculator', 'The calculator runs in this browser. It does not send your balance, interest rate or payments to us. Reloading the page restores the example values.'],
-      ['Preferences and hosting', 'If you change the colour theme, the site stores that choice in this browser. Our hosting provider processes connection information such as your IP address to deliver the website.'],
-      ['Support email', 'If you email us, we receive your email address and message to respond to your question. Please leave out financial records and account details.'],
+      ['Your finances stay on your device', 'RightBudget for iOS works without an account or a connection to your bank. It stores the income, payday, budgets, bills, transactions, debts, payments and preferences you enter on your device. The app uses these records to calculate spending limits, balances and payoff estimates. Nebs Nova Studio does not receive these records.'],
+      ['Receipts and camera access', 'If you choose to scan a receipt, the app asks to use your camera. Apple’s Vision tools read the receipt on your device. A saved transaction can include a reduced-size receipt photo, merchant, items and amounts. No receipt is sent to us for processing.'],
+      ['Reminders and permissions', 'Optional bill reminders and weekly summaries are scheduled on your device. Notifications may show financial amounts on the lock screen. You can change notification previews or revoke notification and camera permissions in iOS Settings.'],
+      ['Sharing and backups', 'The app has no advertising or third-party analytics SDK and does not track you across apps. We do not sell your financial data. Exporting creates a CSV or JSON file on your device. You decide where to send it using the iOS share sheet. The destination’s privacy rules apply. Depending on your device settings, Apple or computer backups may include app data.'],
+      ['Keeping and deleting records', 'You can edit or delete records in the app. In Settings, “Delete all receipt photos” removes images but keeps transaction details. “Delete everything and reset” removes budgets, bills, debts, transactions and receipt photos. It does not clear all preferences or previously created export files. To remove remaining local app files, delete the app rather than offloading it. Manage backups and copies you shared separately. We cannot recover records from your device.'],
+      ['Website and calculator', 'The web demo runs in your browser. Calculator values are not submitted to us and reset on reload. If you change the theme, the website saves that choice in your browser. Clear site data to remove it. Cloudflare processes connection details such as your IP address to serve the website. When enabled, Cloudflare Web Analytics measures page visits and loading performance on the website, not activity inside the iOS app.'],
+      ['Support and privacy requests', 'If you email us, we use your email address and message to respond. Do not send financial records, passwords or receipts. Contact us to ask about access, correction or deletion of your correspondence. You can also raise concerns with your local data protection authority, including the Information Commissioner’s Office in the UK.'],
     ],
   },
   '/terms': {
     title: 'Website terms',
+    intro: 'This page covers the RightBudget website and demo, not the iOS app.',
     sections: [
       ['Estimates only', 'The calculator illustrates a fixed repayment schedule. It is not financial advice or a quote. Check your actual rates, fees and repayment schedule with your lender.'],
       ['Product previews', 'Screenshots use example data. Features and appearance may change before release.'],
@@ -370,13 +375,14 @@ function BudgetSite() {
   const notice = Object.hasOwn(notices, budgetPath) ? notices[budgetPath] : null
   const support = budgetPath === '/support'
   const home = budgetPath === '/' || budgetPath === '/demo'
-  const title = notice?.title || (support ? 'Support' : home ? 'Budgeting for iOS' : 'Page not found')
+  const metadata = budgetPages[budgetPath]
+  const title = metadata?.title || 'Page not found'
   useLayoutEffect(() => {
     document.title = `RightBudget | ${title}`
-    document.querySelector('meta[name="description"]').content = budget.description
+    document.querySelector('meta[name="description"]').content = metadata?.description || budget.description
     document.querySelector('link[rel="icon"]').href = '/rightbudget.svg'
     if (budgetPath === '/demo') document.getElementById('/apps/rightbudget/demo').scrollIntoView({behavior:'instant'})
-  }, [title])
+  }, [title, metadata])
   return <div className="budget-site RightBudget">
     <header id="top"><div className="wrap bar">
       <a className="budget-brand" href="/"><img src="/rightbudget.svg" alt=""/>RightBudget</a>
@@ -391,9 +397,9 @@ function BudgetSite() {
         <a className="back" href="/"><ArrowLeft size={18}/> Back to RightBudget</a>
         <h1>{title}<span>.</span></h1>
         {notice && <>
-          <p>This page covers the RightBudget website and demo, not the iOS app.</p>
+          <p>{notice.intro}</p>
           {notice.sections.map(([heading, text]) => <section key={heading}><h3>{heading}</h3><p>{text}</p></section>)}
-          <a className="back" href="/support">Contact support <ArrowUpRight size={18}/></a>
+          <a className="back" href={`mailto:${email}?subject=RightBudget`}>{email} <ArrowUpRight size={18}/></a>
         </>}
       </section>}
     </main>
@@ -402,7 +408,7 @@ function BudgetSite() {
         <img src="/compass.png" alt=""/> Nebs Nova Studio
       </a>
       <a href="/demo">Calculator</a><a href="/support">Support</a>
-      <a href="/privacy">Website privacy</a><a href="/terms">Terms</a>
+      <a href="/privacy">Privacy policy</a><a href="/terms">Terms</a>
     </footer>
   </div>
 }
